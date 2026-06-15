@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — Focus, train, reflect.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14151f;
+    --ink-soft:#1c1e2c;
+    --ink-line:#2c2f42;
+    --paper:#f7f3ea;
+    --paper-soft:#efe8d8;
+    --focus:#5b6bf0;
+    --focus-soft:#c4ccfb;
+    --sage:#8fb89e;
+    --amber:#eaa75a;
+    --text-light:#ece9e1;
+    --text-dim:#9a9cb5;
+    --text-dark:#1c1e29;
+    --muted-dark:#6f7184;
+    --radius:18px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--text-dark);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,video{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(20,21,31,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--ink-line);
+  }
+  .nav__row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    color:var(--text-light);
+  }
+  .nav__brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.01em;
+  }
+  .nav__brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--focus);
+    box-shadow:0 0 0 4px rgba(91,107,240,0.18);
+  }
+  .nav__links{
+    display:flex;
+    gap:28px;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--text-dim);
+  }
+  .nav__links a{text-decoration:none;transition:color .2s ease;}
+  .nav__links a:hover, .nav__links a:focus-visible{color:var(--text-light);}
+  .nav__cta{
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 18px;
+    border-radius:999px;
+    background:var(--focus);
+    color:#fff;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav__cta:hover, .nav__cta:focus-visible{background:#6e7cf3;}
+  .nav__mobile-hide{display:flex;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--text-light);
+    padding:88px 0 110px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-220px; right:-220px;
+    width:560px; height:560px;
+    border-radius:50%;
+    border:1px solid var(--ink-line);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-120px; right:-120px;
+    width:320px; height:320px;
+    border-radius:50%;
+    border:1px solid var(--ink-line);
+  }
+  .hero__grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero__eyebrow{color:var(--sage);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+  .hero__eyebrow .pulse{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--sage);
+    box-shadow:0 0 0 0 rgba(143,184,158,0.6);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(143,184,158,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(143,184,158,0);}
+    100%{box-shadow:0 0 0 0 rgba(143,184,158,0);}
+  }
+  .hero__title{
+    font-size:54px;
+    font-weight:700;
+    max-width:580px;
+    margin-bottom:22px;
+  }
+  .hero__title em{
+    font-style:normal;
+    color:var(--focus-soft);
+  }
+  .hero__sub{
+    font-size:17.5px;
+    color:var(--text-dim);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero__actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    transition:transform .15s ease, background .2s ease;
+    border:1px solid transparent;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn--primary{background:var(--focus);color:#fff;}
+  .btn--primary:hover, .btn--primary:focus-visible{background:#6e7cf3;}
+  .btn--ghost{border-color:var(--ink-line);color:var(--text-light);}
+  .btn--ghost:hover, .btn--ghost:focus-visible{border-color:var(--focus-soft);}
+
+  .hero__meta{
+    display:flex;
+    gap:28px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--text-dim);
+    flex-wrap:wrap;
+  }
+  .hero__meta span{display:flex;align-items:center;gap:8px;}
+  .hero__meta b{color:var(--text-light);font-weight:500;}
+
+  /* ---------- ORBIT VISUAL (signature element) ---------- */
+  .orbit-card{
+    position:relative;
+    background:var(--ink-soft);
+    border:1px solid var(--ink-line);
+    border-radius:24px;
+    padding:38px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:420px;
+  }
+  .orbit-ring-wrap{
+    position:relative;
+    width:280px;height:280px;
+  }
+  .orbit-ring-wrap svg{width:100%;height:100%;}
+  .orbit-track{fill:none;stroke:var(--ink-line);stroke-width:2;}
+  .orbit-progress{
+    fill:none;
+    stroke:var(--focus);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-dasharray:704;
+    stroke-dashoffset:704;
+    transform-origin:center;
+    transform:rotate(-90deg);
+    animation:fillOrbit 1.8s 0.4s cubic-bezier(.25,.8,.3,1) forwards;
+  }
+  @keyframes fillOrbit{to{stroke-dashoffset:352;}}
+  .orbit-node{
+    fill:var(--ink);
+    stroke:var(--ink-line);
+    stroke-width:1.5;
+  }
+  .orbit-node-spin{
+    transform-origin:140px 140px;
+    animation:spin 38s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .orbit-node-spin g{transform-origin:140px 140px;animation:counterspin 38s linear infinite;}
+  @keyframes counterspin{to{transform:rotate(-360deg);}}
+  .orbit-node text{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    fill:var(--text-light);
+  }
+  .orbit-center{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+  }
+  .orbit-center .score{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:54px;
+    color:var(--text-light);
+    line-height:1;
+  }
+  .orbit-center .score span{font-size:22px;color:var(--text-dim);}
+  .orbit-center .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-top:6px;
+  }
+  .orbit-caption{
+    margin-top:28px;
+    font-size:13.5px;
+    color:var(--text-dim);
+    text-align:center;
+    max-width:300px;
+  }
+  .orbit-caption b{color:var(--text-light);font-weight:500;}
+
+  @media (max-width:900px){
+    .hero__grid{grid-template-columns:1fr;gap:48px;}
+    .hero__title{font-size:38px;}
+    .nav__mobile-hide{display:none;}
+    .wrap{padding:0 20px;}
+    .hero{padding:48px 0 64px;}
+    .orbit-card{min-height:340px;padding:28px;}
+    .orbit-ring-wrap{width:230px;height:230px;}
+    .orbit-center .score{font-size:42px;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{padding:96px 0;}
+  .section--ink{background:var(--ink);color:var(--text-light);}
+  .section--soft{background:var(--paper-soft);}
+  .section__head{max-width:620px;margin-bottom:56px;}
+  .section__head .eyebrow{color:var(--focus);margin-bottom:14px;}
+  .section--ink .section__head .eyebrow{color:var(--sage);}
+  .section__head h2{font-size:36px;font-weight:700;margin-bottom:14px;}
+  .section__head p{font-size:16.5px;color:var(--muted-dark);max-width:560px;}
+  .section--ink .section__head p{color:var(--text-dim);}
+
+  /* ---------- OVERVIEW PILLARS ---------- */
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .pillar{
+    background:#fff;
+    border:1px solid #e7e0cf;
+    border-radius:var(--radius);
+    padding:28px 24px;
+  }
+  .pillar__icon{
+    width:42px;height:42px;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .pillar__icon svg{width:20px;height:20px;}
+  .pillar h3{font-size:18px;font-weight:600;margin-bottom:8px;}
+  .pillar p{font-size:14.5px;color:var(--muted-dark);}
+  .ic-focus{background:rgba(91,107,240,0.12);color:var(--focus);}
+  .ic-sage{background:rgba(143,184,158,0.18);color:#5e8a70;}
+  .ic-amber{background:rgba(234,167,90,0.18);color:#c4823a;}
+  .ic-dark{background:rgba(28,30,44,0.08);color:var(--ink);}
+
+  @media (max-width:900px){
+    .pillars{grid-template-columns:repeat(2,1fr);}
+    .section{padding:64px 0;}
+    .section__head h2{font-size:28px;}
+  }
+  @media (max-width:560px){
+    .pillars{grid-template-columns:1fr;}
+  }
+
+  /* ---------- WALKTHROUGH ---------- */
+  .steps{display:flex;flex-direction:column;gap:0;}
+  .step{
+    display:grid;
+    grid-template-columns:72px 1fr;
+    gap:28px;
+    padding:36px 0;
+    border-bottom:1px solid var(--ink-line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step__num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:var(--sage);
+    padding-top:4px;
+  }
+  .step__body h3{
+    font-size:21px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:var(--text-light);
+  }
+  .step__body p{
+    font-size:15px;
+    color:var(--text-dim);
+    max-width:620px;
+    margin-bottom:14px;
+  }
+  .step__tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:5px 11px;
+    border-radius:999px;
+    border:1px solid var(--ink-line);
+    color:var(--text-dim);
+  }
+  .tag--hl{border-color:var(--focus);color:var(--focus-soft);}
+
+  @media (max-width:600px){
+    .step{grid-template-columns:1fr;gap:10px;}
+    .step__num{padding-top:0;}
+  }
+
+  /* ---------- VIDEO DEMO ---------- */
+  .video-frame{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid #e7e0cf;
+    background:var(--ink);
+    box-shadow:0 30px 60px -30px rgba(28,30,41,0.35);
+  }
+  .video-frame video{width:100%;display:block;background:#000;max-height:640px;object-fit:contain;margin:0 auto;}
+  .video-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 26px;
+    flex-wrap:wrap;
+    gap:12px;
+    color:var(--text-light);
+  }
+  .video-bar__title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+  }
+  .video-bar__title span{color:var(--text-dim);font-weight:400;font-size:13.5px;display:block;margin-top:2px;}
+  .video-bar__chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(91,107,240,0.14);
+    color:var(--focus-soft);
+    border:1px solid rgba(91,107,240,0.3);
+  }
+
+  /* ---------- TECH STACK ---------- */
+  .stack-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .stack-card{
+    background:var(--ink-soft);
+    border:1px solid var(--ink-line);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .stack-card__top{
+    display:flex;align-items:center;gap:12px;margin-bottom:16px;
+  }
+  .stack-card__mark{
+    width:34px;height:34px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:14px;
+  }
+  .stack-card h3{font-size:16px;font-weight:600;color:var(--text-light);}
+  .stack-card p{font-size:13.5px;color:var(--text-dim);}
+
+  .build-note{
+    margin-top:44px;
+    border-top:1px solid var(--ink-line);
+    padding-top:36px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .build-note h3{font-size:18px;font-weight:600;color:var(--text-light);margin-bottom:10px;}
+  .build-note p{font-size:14.5px;color:var(--text-dim);}
+
+  @media (max-width:900px){
+    .stack-grid{grid-template-columns:repeat(2,1fr);}
+    .build-note{grid-template-columns:1fr;gap:24px;}
+  }
+  @media (max-width:560px){
+    .stack-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- STATUS / RECRUITER NOTE ---------- */
+  .status{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .status__visual{
+    background:var(--ink);
+    border-radius:24px;
+    padding:36px;
+    color:var(--text-light);
+  }
+  .status__visual .eyebrow{color:#5e8a70;margin-bottom:18px;}
+  .status__row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--ink-line);
+    font-size:14px;
+  }
+  .status__row:last-child{border-bottom:none;}
+  .status__row b{font-weight:600;}
+  .status__row span{color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .status h2{font-size:32px;margin-bottom:18px;}
+  .status p{font-size:16px;color:var(--muted-dark);margin-bottom:16px;max-width:520px;}
+  .status p:last-of-type{margin-bottom:0;}
+
+  @media (max-width:900px){
+    .status{grid-template-columns:1fr;gap:32px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{
+    background:var(--ink);
+    color:var(--text-dim);
+    padding:64px 0 40px;
+  }
+  .footer__top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--ink-line);
+    margin-bottom:28px;
+  }
+  .footer__brand{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    color:var(--text-light);
+    margin-bottom:10px;
+  }
+  .footer__brand .dot{width:8px;height:8px;border-radius:50%;background:var(--focus);display:inline-block;margin-right:8px;}
+  .footer__col h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-light);
+    margin-bottom:14px;
+  }
+  .footer__col a{
+    display:block;
+    font-size:14px;
+    text-decoration:none;
+    color:var(--text-dim);
+    margin-bottom:10px;
+    transition:color .2s ease;
+  }
+  .footer__col a:hover{color:var(--text-light);}
+  .footer__bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:12.5px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  @media (max-width:600px){
+    .footer__top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="wrap nav__row">
+    <div class="nav__brand"><span class="dot"></span> Orbit</div>
+    <div class="nav__links nav__mobile-hide">
+      <a href="#overview">Overview</a>
+      <a href="#walkthrough">Inside a session</a>
+      <a href="#demo">Demo</a>
+      <a href="#stack">Tech stack</a>
+    </div>
+    <a class="nav__cta" href="#demo">Watch the demo</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow hero__eyebrow"><span class="pulse"></span> ORBIT · PERSONAL PRODUCTIVITY + COGNITIVE TRAINING</p>
+      <h1 class="hero__title">One app to plan your day, protect your focus, and <em>train your mind</em>.</h1>
+      <p class="hero__sub">Orbit brings together task planning, deep work sessions, short brain training games, and daily reflection, wrapped in a calm interface that adapts from daylight to dark mode.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#demo">Watch the walkthrough</a>
+        <a class="btn btn--ghost" href="#stack">See the tech stack</a>
+      </div>
+      <div class="hero__meta">
+        <span><b>v1.0.0</b> in active development</span>
+        <span>Built with <b>React Native · Expo · TypeScript · Supabase</b></span>
+      </div>
+    </div>
+    <div class="orbit-card">
+      <div class="orbit-ring-wrap">
+        <svg viewBox="0 0 280 280">
+          <circle class="orbit-track" cx="140" cy="140" r="112"></circle>
+          <circle class="orbit-progress" cx="140" cy="140" r="112"></circle>
+          <g class="orbit-node-spin">
+            <g transform="translate(140,28)"><circle class="orbit-node" r="20"></circle><text x="0" y="5" text-anchor="middle">T</text></g>
+            <g transform="translate(252,140)"><circle class="orbit-node" r="20"></circle><text x="0" y="5" text-anchor="middle">F</text></g>
+            <g transform="translate(196,242)"><circle class="orbit-node" r="20"></circle><text x="0" y="5" text-anchor="middle">B</text></g>
+            <g transform="translate(84,242)"><circle class="orbit-node" r="20"></circle><text x="0" y="5" text-anchor="middle">J</text></g>
+            <g transform="translate(28,140)"><circle class="orbit-node" r="20"></circle><text x="0" y="5" text-anchor="middle">P</text></g>
+          </g>
+        </svg>
+        <div class="orbit-center">
+          <div class="score">50<span>/100</span></div>
+          <div class="label">Today's score</div>
+        </div>
+      </div>
+      <p class="orbit-caption">Every tab feeds the same orbit: <b>Tasks</b>, <b>Focus</b>, <b>Brain</b>, <b>Journal</b>, and <b>Profile</b> all move the needle on your day.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">WHAT ORBIT DOES</p>
+      <h2>Four habits, one app, one score.</h2>
+      <p>Orbit treats focus like a system, not a feeling. Each tab covers one habit, and every action you take, big or small, rolls up into a single daily score on your home screen.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar__icon ic-focus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"></path></svg>
+        </div>
+        <h3>Plan the day</h3>
+        <p>Add tasks with a category, a priority, and a time. Check them off from the home screen and watch your score move in real time.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon ic-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+        </div>
+        <h3>Protect deep work</h3>
+        <p>Start a Deep Work session from the Focus tab. Orbit holds the timer and the quiet, so distractions wait until you're done.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon ic-sage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2a4.5 4.5 0 0 0-4.4 5.5A4.5 4.5 0 0 0 6 16h7a5 5 0 0 0 .5-9.9A4.5 4.5 0 0 0 9.5 2z"></path><path d="M12 16v4"></path><path d="M9 22h6"></path></svg>
+        </div>
+        <h3>Train your mind</h3>
+        <p>Short games for memory, attention, and processing speed. Each round adds to your Brain Activity total for the day.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar__icon ic-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg>
+        </div>
+        <h3>Reflect, then rest</h3>
+        <p>Log your mood and a quick journal entry, then switch to a dark, low-glare theme built for the end of the day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WALKTHROUGH ================= -->
+<section class="section section--ink" id="walkthrough">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">INSIDE A SESSION</p>
+      <h2>What one real session looks like</h2>
+      <p>This is the actual flow from the demo video below: five tabs, one continuous session, one score that keeps moving.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">01</div>
+        <div class="step__body">
+          <h3>Add a task</h3>
+          <p>Open the Tasks tab, tap the + icon, and fill in the new task form. "Go see dentist" goes in under the Health category, set to Medium priority and scheduled for 12:00.</p>
+          <div class="step__tags">
+            <span class="tag tag--hl">Tasks tab</span>
+            <span class="tag">Category: Health</span>
+            <span class="tag">Priority: Medium</span>
+            <span class="tag">Time: 12:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">02</div>
+        <div class="step__body">
+          <h3>Check it off</h3>
+          <p>Back on the Home dashboard, the new dentist task is right there. Checking it off updates the daily productivity score immediately, no refresh, no delay.</p>
+          <div class="step__tags">
+            <span class="tag tag--hl">Home tab</span>
+            <span class="tag">Score: 0 → 50</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">03</div>
+        <div class="step__body">
+          <h3>Start a Deep Work session</h3>
+          <p>Switch to the Focus tab and start a 25-minute Deep Work session. Distractions pause for the duration, and you can pause the session yourself whenever you need to step away.</p>
+          <div class="step__tags">
+            <span class="tag tag--hl">Focus tab</span>
+            <span class="tag">Deep Work · 25:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">04</div>
+        <div class="step__body">
+          <h3>Train your brain</h3>
+          <p>In the Brain tab, three short games target different skills. Memory Sequence has you replicate a growing pattern across a grid, reaching Level 4. A Stroop-style color match has you tap the actual color of the text instead of reading the word, scoring 7. A timed Even/Odd sort tests processing speed. Together, they push Brain Activity to 45/100 for the day.</p>
+          <div class="step__tags">
+            <span class="tag tag--hl">Brain tab</span>
+            <span class="tag">Memory Sequence · Level 4</span>
+            <span class="tag">Stroop match · 7</span>
+            <span class="tag">Even/Odd sort</span>
+            <span class="tag">Brain Activity: 45/100</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__num">05</div>
+        <div class="step__body">
+          <h3>Reflect, then switch to dark mode</h3>
+          <p>In the Journal tab, tap the edit icon, pick a mood, and write a short reflection. "I went to pilates today but I didn't enjoy it" is saved with a Low mood tag. Then open your profile, tap the gear icon, and toggle Dark mode, "Coffee-shop lighting", to flip the whole app to a low-glare theme.</p>
+          <div class="step__tags">
+            <span class="tag tag--hl">Journal tab</span>
+            <span class="tag">Mood: Low</span>
+            <span class="tag tag--hl">Settings</span>
+            <span class="tag">Dark mode: Coffee-shop lighting</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO DEMO ================= -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">SEE IT RUNNING</p>
+      <h2>Watch the full walkthrough</h2>
+      <p>Orbit isn't on the App Store yet, so this screen recording is the best way to see the real app, the real interactions, and the dark mode switch in action.</p>
+    </div>
+    <div class="video-frame">
+      <div class="video-bar">
+        <div class="video-bar__title">Orbit v1.0.0 walkthrough<span>Tasks → Home → Focus → Brain → Journal → Settings</span></div>
+        <span class="video-bar__chip">Screen recording</span>
+      </div>
+      <video controls preload="metadata" playsinline>
+        <source src="./orbit-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video. You can download the file directly.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH STACK ================= -->
+<section class="section section--ink" id="stack">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">UNDER THE HOOD</p>
+      <h2>The tech stack</h2>
+      <p>Orbit is a single React Native codebase, written in TypeScript, with a Supabase backend and a custom AI coach woven into the daily flow.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-card__top">
+          <div class="stack-card__mark" style="background:rgba(91,107,240,0.15);color:var(--focus-soft);">RN</div>
+          <h3>React Native</h3>
+        </div>
+        <p>One codebase for iOS and Android. All 25 screens, from the home dashboard to the brain training games, share the same component library.</p>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__top">
+          <div class="stack-card__mark" style="background:rgba(143,184,158,0.18);color:#a8d4b8;">Ex</div>
+          <h3>Expo</h3>
+        </div>
+        <p>Handles builds, navigation, and device APIs like haptics and notifications, so the focus stays on the product instead of native config.</p>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__top">
+          <div class="stack-card__mark" style="background:rgba(234,167,90,0.18);color:#f0c08a;">TS</div>
+          <h3>TypeScript</h3>
+        </div>
+        <p>Every screen, game, and data model is typed end to end, which keeps the scoring logic and game state predictable as features are added.</p>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__top">
+          <div class="stack-card__mark" style="background:rgba(91,107,240,0.15);color:var(--focus-soft);">Sb</div>
+          <h3>Supabase</h3>
+        </div>
+        <p>Stores tasks, journal entries, game scores, and the daily productivity score, and keeps everything in sync across sessions.</p>
+      </div>
+    </div>
+    <div class="build-note">
+      <div>
+        <h3>Lora, the AI coach</h3>
+        <p>Lora sits inside Orbit as a built-in coach, available to talk through your day, your tasks, and your reflections, and to nudge you toward the habits the app is built around.</p>
+      </div>
+      <div>
+        <h3>Twenty-five screens, one design system</h3>
+        <p>Every screen in Orbit, light and dark, comes from a single design handoff package, so the Tasks, Focus, Brain, Journal, and Profile tabs all share one type scale, spacing system, and component set.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATUS / RECRUITER NOTE ================= -->
+<section class="section section--soft">
+  <div class="wrap status">
+    <div class="status__visual">
+      <p class="eyebrow">PROJECT STATUS</p>
+      <div class="status__row"><b>Version</b><span>v1.0.0</span></div>
+      <div class="status__row"><b>Platforms</b><span>iOS · Android</span></div>
+      <div class="status__row"><b>Screens designed</b><span>25 / 25</span></div>
+      <div class="status__row"><b>Build stage</b><span>In development</span></div>
+      <div class="status__row"><b>Studio</b><span>Novelora Inc</span></div>
+    </div>
+    <div>
+      <h2>Why this page exists</h2>
+      <p>Orbit is built, designed, and still being assembled phase by phase, but it isn't on the App Store yet. This page exists so anyone reviewing my work, recruiters, collaborators, or clients, can see the real product in motion through the recording above, instead of waiting on a store listing.</p>
+      <p>I designed all 25 screens, built the front end in React Native and TypeScript, and connected the data layer in Supabase, all under Novelora Inc, the creative technology studio I co-founded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand"><span class="dot"></span>Orbit</div>
+        <p style="max-width:280px;font-size:13.5px;">A personal productivity and cognitive training app, built by Novelora Inc.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Built by</h4>
+        <a href="https://yandasdevportfolio.netlify.app" target="_blank" rel="noopener">Developer portfolio</a>
+        <a href="https://veloraastudios.netlify.app" target="_blank" rel="noopener">Novelora Inc studio</a>
+        <a href="https://github.com/PrincessJessie-hue" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer__col">
+        <h4>Page</h4>
+        <a href="#overview">Overview</a>
+        <a href="#walkthrough">Inside a session</a>
+        <a href="#demo">Demo</a>
+        <a href="#stack">Tech stack</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>Orbit v1.0.0 · In development</span>
+      <span>Designed and built by Luna · Novelora Inc</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
